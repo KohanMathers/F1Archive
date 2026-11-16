@@ -149,6 +149,17 @@ const RULES: Rule[] = [
   },
 
   {
+    id: 'radio-2022-recordings-withheld',
+    title: 'No 2022 team radio recordings are accessible',
+    body: [
+      "F1's timing feed lists every 2022 team radio clip, so their times and radio channels are in the archive. The audio files themselves are not: F1's archive refuses every 2022 recording, with or without an F1TV subscription, while other seasons download normally.",
+      'Recordings copied before F1 withdrew them are still held. This has been the case since at least November 2026.',
+    ],
+    source: 'f1-side-research',
+    mayBeFilledLater: false,
+    match: (c) => c.feed === 'team_radio' && c.year === 2022 && c.state === 'present',
+  },
+  {
     id: 'pit-stops-2021-belgium',
     title: 'No pit stops: the race was run behind the Safety Car',
     body: ['The 2021 Belgian Grand Prix ran a couple of laps behind the Safety Car in heavy rain and was then stopped. No pit stops were recorded.'],

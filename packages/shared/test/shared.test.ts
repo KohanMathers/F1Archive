@@ -76,6 +76,11 @@ describe('gap explanations', () => {
   it('explains race-only feeds in practice', () => {
     expect(explainGap({ feed: 'pit_stops', state: 'no_data', year: 2022, round: 3, session: 'Practice 1' }).id).toBe('race-only-feed');
   });
+  it('explains withheld 2022 radio recordings', () => {
+    expect(explainGap({ feed: 'team_radio', state: 'present', year: 2022, round: 2, session: 'Race' }).id).toBe('radio-2022-recordings-withheld');
+    expect(explainGap({ feed: 'team_radio', state: 'present', year: 2023, round: 2, session: 'Race' }).id).not.toBe('radio-2022-recordings-withheld');
+    expect(explainGap({ feed: 'team_radio', state: 'no_data', year: 2022, round: 2, session: 'Practice 1' }).id).toBe('no-radio-published');
+  });
   it('falls back to a generic explanation', () => {
     expect(explainGap({ feed: 'weather', state: 'missing', year: 2024, round: 5, session: 'Race' }).id).toBe('generic-missing');
   });

@@ -45,7 +45,18 @@ export default async function Why({ searchParams }: { searchParams: Promise<Reco
         {d && <div className="sub">{where}</div>}
       </header>
       {err && <p className="err">{err}</p>}
-      {d && recording && (
+      {d && recording && d.explanation.id === 'radio-2022-recordings-withheld' && (
+        <div className="prose">
+          <h2>{d.explanation.title}</h2>
+          {d.explanation.body.map((p, i) => (
+            <p key={i} className="t-muted">
+              {p}
+            </p>
+          ))}
+          <p className="t-small t-muted">{SOURCE[d.explanation.source]}</p>
+        </div>
+      )}
+      {d && recording && d.explanation.id !== 'radio-2022-recordings-withheld' && (
         <div className="prose">
           <h2>F1 published this clip, but this copy of the archive does not hold the recording</h2>
           <p className="t-muted">

@@ -36,6 +36,8 @@ docker compose run --rm worker radio-fetch 2021-abu-dhabi      # an event
 docker compose run --rm worker radio-fetch 2021-abu-dhabi-race # a session
 ```
 
+F1 refuses (403) the recordings for all of 2022 as of November 2026, whatever credentials are used. Those clips stay "Recording not held".
+
 Downloads are sequential with a short pause between requests (`RADIO_FETCH_DELAY_MS`, default 150 ms), skip files that already exist, write to `.part` files and rename on completion — safe to interrupt and re-run. At the end it rescans the folder.
 
 ## Telling the site what is there
