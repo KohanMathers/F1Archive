@@ -176,6 +176,19 @@ curl -X POST https://f1archive.org/api/admin/notice/clear -H "Authorization: Bea
 
 Setting returns the stored notice; a bad message or expiry gets a 400 saying why. Messages are plain text (line breaks kept), up to 1,000 characters. Without the right token, both endpoints answer 404. None of them are in the public API documentation.
 
+## Donations
+
+Off by default. To show a donation link, set in `.env` and run `docker compose up -d web`:
+
+```ini
+DONATE_ENABLED=true
+DONATE_URL=https://ko-fi.com/yourname
+DONATE_MESSAGE=                     # empty uses the default wording
+DONATE_BANNER_AFTER_VISITS=10       # 0: no banner
+```
+
+The footer links to a short section on the About page with the message and the link. A visitor who comes back for the given number of visits (one per browser session) also sees a banner under the header; closing it, or following its link, hides it for 30 days. Counting happens in the visitor's browser only.
+
 ## 7. Backups and preservation
 
 - The SQLite archive is the source of truth. The PostgreSQL database can always be rebuilt from it with `ingest`, so back up the archive and the radio folder ideally to two independent places and test a restore occasionally (`sqlite3 copy.db 'PRAGMA integrity_check'`).

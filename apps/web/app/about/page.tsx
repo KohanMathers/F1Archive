@@ -5,6 +5,7 @@ import { TRADEMARK_NOTICE } from '@f1archive/shared';
 import { find } from '@/lib/server';
 import { day } from '@/lib/time';
 import { Title } from '@/components/marks';
+import { donate } from '@/lib/donate';
 
 export const metadata: Metadata = { title: 'About', description: 'What F1Archive is, where the data comes from, and what it is not.' };
 
@@ -20,6 +21,7 @@ const SAMPLE = [
 
 export default async function About() {
   const s = await find<ArchiveStats>('/stats', 60).catch(() => null);
+  const d = donate();
   return (
     <div className="wrap page">
       <Title>About F1Archive</Title>
@@ -48,6 +50,18 @@ export default async function About() {
         <p>
           F1Archive is not operated, sponsored or endorsed by Formula One Management, Formula One Licensing, the FIA, or any team or driver. {TRADEMARK_NOTICE} They are used here only to name the subject.
         </p>
+
+        {d && (
+          <>
+            <h2 id="support">Supporting the project</h2>
+            <p>{d.message}</p>
+            <p>
+              <a className="btn primary" href={d.url} target="_blank" rel="noopener noreferrer">
+                Donate
+              </a>
+            </p>
+          </>
+        )}
 
         <h2 id="deployment">This deployment</h2>
         {s ? (

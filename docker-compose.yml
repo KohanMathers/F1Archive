@@ -94,6 +94,10 @@ services:
       API_INTERNAL_URL: http://api:4000
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://f1archive.org}
       CACHE_CLEAR_TOKEN: ${CACHE_CLEAR_TOKEN:-}
+      DONATE_ENABLED: ${DONATE_ENABLED:-false}
+      DONATE_URL: ${DONATE_URL:-}
+      DONATE_MESSAGE: ${DONATE_MESSAGE:-}
+      DONATE_BANNER_AFTER_VISITS: ${DONATE_BANNER_AFTER_VISITS:-10}
     ports:
       - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-3000}:3000"
     depends_on:

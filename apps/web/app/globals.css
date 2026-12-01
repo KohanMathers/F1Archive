@@ -502,6 +502,42 @@ dd a:hover,
   margin-left: 6px;
 }
 
+.donate-bar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.donate-bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.donate-bar p {
+  margin: 0;
+  flex: 1;
+}
+
+.donate-bar .notice-close {
+  position: static;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  .donate-bar .wrap {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .donate-bar p {
+    flex-basis: calc(100% - 48px);
+  }
+}
+
 .ftr {
   background: var(--footer);
   color: var(--on-footer);

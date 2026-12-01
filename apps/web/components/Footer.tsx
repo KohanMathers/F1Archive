@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { TRADEMARK_NOTICE } from '@f1archive/shared';
+import type { Donate } from '@/lib/donate';
 
-export function Footer() {
+export function Footer({ donate }: { donate: Donate | null }) {
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -31,6 +32,9 @@ export function Footer() {
           <Link href="/about">About</Link>
           <Link href="/about#sources">Sources</Link>
           <Link href="/about#deployment">This deployment</Link>
+          {donate && (
+            <Link href="/about#support">Support the project</Link>
+          )}
         </div>
       </div>
     </footer>
